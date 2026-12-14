@@ -15,7 +15,6 @@ jobs:
           python-version: '3.14'
       - uses: astral-sh/setup-uv@v6
       - run: python scripts/local.py test
-      - run: backend/.venv/Scripts/python.exe scripts/recovery.py
       - run: uv run --directory backend ruff check app tests
       - run: python scripts/local.py stop
         if: always()
