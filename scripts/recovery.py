@@ -58,7 +58,9 @@ def exercise():
                 if path.is_symlink() or path.is_junction():
                     raise RuntimeError("No se admiten tablas externas")
                 target.write(path, path.relative_to(data))
-        with tempfile.TemporaryDirectory(dir=local) as directory:
+        # Keep the restored cluster path short on Windows. PostgreSQL can fail to
+        # start when CI checkout and temporary directory paths approach MAX_PATH.
+        with tempfile.TemporaryDirectory(prefix="turno-restore-") as directory:
             with ZipFile(archive) as source:
                 source.extractall(directory)
 
