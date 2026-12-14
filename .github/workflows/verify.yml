@@ -1,0 +1,36 @@
+name: Verificación
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: astral-sh/setup-uv@v6
+      - run: python scripts/local.py test
+      - run: backend/.venv/Scripts/python.exe scripts/recovery.py
+      - run: uv run --directory backend ruff check app tests
+      - run: python scripts/local.py stop
+        if: always()
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+        working-directory: web
+      - run: npm ci && npm run check && npx expo export --platform ios --max-workers 2 && npx expo export --platform android --max-workers 2
+        working-directory: mobile
+      - run: npm ci && npm run synth && node verify.cjs && npm run synth -- -c stage=prod -c web=https://app.example.org -c alarmEmail=ci@example.org && node verify.cjs prod
+        working-directory: infra
+      - run: python3 scripts/containers.py
+

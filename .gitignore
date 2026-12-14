@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.local/
+.env*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+cdk.out/
+.expo/
+*.tsbuildinfo
+*.log
+.ruff_cache/
+*.pem
+*.key
+mobile/dist/

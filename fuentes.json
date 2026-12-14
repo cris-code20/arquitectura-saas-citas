@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.aws.amazon.com/amplify/hosting/userguide/ssr-amplify-support.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/aws/aws-lambda-web-adapter",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 3,
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 4,
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 5,
+      "url": "https://www.postgresql.org/docs/current/rangetypes.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 6,
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 7,
+      "url": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 8,
+      "url": "https://docs.aws.amazon.com/social-messaging/latest/userguide/what-is-service.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 9,
+      "url": "https://docs.expo.dev/push-notifications/overview",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 10,
+      "url": "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 11,
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": 12,
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "title": "",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

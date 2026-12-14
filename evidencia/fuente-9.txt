@@ -1,0 +1,107 @@
+Expo push notifications: Overview - Expo documentation
+Skip to main content
+Docs
+BlogChangelogStar us on GitHub
+This documentation is available as Markdown for AI agents and LLMs. See the full Markdown index or append .md to any documentation URL.
+Guides
+Push notifications
+Expo push notifications: Overview
+Edit page
+Copy page
+An overview of Expo push notification service.
+Edit page
+Copy page
+Expo simplifies implementing push notifications by handling much of the complexity involved in communicating with Firebase Cloud Messaging (FCM) or Apple Push Notification Service (APNs). This allows you to treat Android and iOS notifications in the same way and save time both on the front-end and back-end.
+Follow the video or links below to learn how to set up push notifications, send them, and handle incoming notifications in your app.
+Expo Notifications with Expo Services | Complete Guide
+Learn how to set up push notifications in an Expo project. This video covers configuring Firebase for FCM v1 on Android, setting up Android and iOS credentials in Expo Services, building with Expo Build, and testing with Expo Notifications tool.
+What you need to know about notifications
+Different kinds of notifications and notification behaviors you need to know before you get started.
+Set up push notifications, get a push token and credentials
+All you need to do to get started quickly.
+Send push notifications
+See how to call Expo Push Service API to send push notifications from your server.
+Handle incoming notifications
+Learn how to respond to a notification received by your app and take an action based on the event.
+Troubleshooting and Frequently asked questions (FAQ)
+A collection of common questions about Expo's push notification service.
+Previous (Expo Modules API - Reference)
+Design considerations
+Next (Push notifications)
+About notification types
+Was this doc helpful?
+Share your feedback
+Ask a question on the forums
+Edit this page
+View llms.txt
+Last updated on November 02, 2026
+Sign up for the Expo Newsletter
+Sign up
+Unsubscribe at any time. Read our privacy policy.
+Your Privacy Choices
+Hide navigation
+Search or Ask AI
+⌘ K
+HomeGuidesExpo ServicesReferenceLearn
+Overview
+Development process
+Develop an app with Expo
+Configure with app config
+Continuous Native Generation
+Using libraries
+Privacy manifests
+Permissions
+Environment variables
+Linking
+Write native code
+Build locally
+Web
+Bundling
+Existing React Native apps
+Existing native apps
+Reference
+Expo Router
+Introduction
+Manual installation
+Router 101
+Navigation patterns
+Advanced
+Web
+Reference
+Migration
+Expo Modules API
+Overview
+Get started
+Tutorials
+Reference
+Push notifications
+Overview
+About notification types
+Expo push notifications setup
+Send notifications with the Expo Push Service
+Handle incoming notifications
+Reference
+Integrations
+Analytics and error reports
+Authentication
+CMS
+Database and SDKs
+Emails
+Feature flags
+In-app purchases
+Push notifications
+Testing
+Tools
+TV apps
+Voice and video
+Web apps
+More
+Upgrade Expo SDK
+SDK libraries migration
+Assorted
+Troubleshooting
+Regulatory compliance
+Data and privacy protection
+GDPR compliance
+HIPAA compliance
+ArchiveExpo SnackExact DocsDiscord and forumsNewsletter

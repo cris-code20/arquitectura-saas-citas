@@ -1,0 +1,11 @@
+{
+  "name": "turno-dev",
+  "private": true,
+  "dependencies": {
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0",
+    "prettier": "^3.10.2"
+  }
+}

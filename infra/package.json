@@ -1,0 +1,14 @@
+{
+  "name": "turno-infra",
+  "private": true,
+  "scripts": {
+    "synth": "cdk synth --quiet"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.200.0",
+    "constructs": "^10.4.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1020.0"
+  }
+}

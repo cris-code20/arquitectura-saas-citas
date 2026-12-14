@@ -1,0 +1,187 @@
+
+    Production access and sending limits in Amazon SES - Amazon Simple Email Service 
+View a markdown version of this page
+Production access and sending limits in Amazon SES - Amazon Simple Email Service
+DocumentationAmazon Simple Email ServiceDeveloper Guide
+Request production
+            accessSending limits
+Production access and sending limits in Amazon SES
+Request production access (Moving out of the Amazon SES sandbox)
+To help prevent fraud and abuse, and to help protect your reputation as a sender, we apply
+        certain restrictions to new Amazon SES accounts. 
+We place all new accounts in the Amazon SES sandbox. The sandbox status
+        for your account is unique per each AWS Region. While your account is in the sandbox, you
+        can use all of the features of Amazon SES. However, when your account is in the sandbox, we apply
+        the following restrictions to your account:
+You can only send mail to verified email
+                addresses and domains, or to the Amazon SES mailbox
+                    simulator.
+You can send a maximum of 200 messages per 24-hour period.
+You can send a maximum of 1 message per second.
+For sending authorization, neither you nor the delegate sender can send email to
+                non-verified email addresses.
+For account-level suppression, bulk actions and SES API calls related to
+                suppression list management are disabled.
+When your account has moved out of the sandbox and into production, you can send email to
+        any recipient, regardless of whether the recipient's address or domain is verified. However,
+        you still have to verify all identities that you use as "From", "Source", "Sender", or
+        "Return-Path" addresses.
+Complete the procedures in this section to request that your account be removed from the
+        sandbox and placed into production.
+Tip
+If you’re a new customer and haven’t created any identities yet, then the
+                    SES account set up wizard in the console will be enabled to help you get
+                    started. See Set up your SES
+                        account for instructions on how to access the wizard.
+If you’ve already created one or more identities, you’ll see the Get
+                        set up page instead of the account set up wizard.
+If one of your identities is a verified domain, you’ll be able to
+                            request production access directly from the Get set
+                                up page as well. This is because verifying your domain
+                            with SES before requesting production access is a best practice
+                            that helps to get your production access request approved faster so you
+                            can start sending email right away. 
+Note
+If you're using Amazon SES to send email from an Amazon EC2 instance, you might also
+                    need to request that the throttle be removed from port 25 on your Amazon EC2
+                    instance. For more information, see How do I remove the throttle on port 25 from my EC2 instance? in
+                    the AWS Knowledge Center.
+To request production access (remove your account from the sandbox) using the AWS Management Console
+Open the Amazon SES console at https://console.aws.amazon.com/ses/.
+In the navigation panel, choose Account
+                dashboard.
+In the warning box at the top of the console that says, "Your Amazon SES account
+                is in the sandbox", on the right-hand side, choose View Get set up
+                    page followed by Request production
+                access.
+In the account details modal, select either the Marketing or
+                    Transactional radio button that best describes the majority
+                of mail you'll be sending.
+Marketing email - Sent on a one-to-many basis to a
+                        targeted list of prospects or customers containing marketing and promotional
+                        content such as to make a purchase, download information, etc.
+Transactional email - Sent on a one-to-one basis
+                        unique to each recipient usually triggered by a user action such as a
+                        website purchase, a password reset request, etc.
+In Website URL, enter the URL of your website to help us
+                better understand the kind of content you plan on sending.
+In Additional contacts, tell us where you want to receive
+                communications about your account. This can be a comma-separated list of up to 4
+                email addresses.
+In Preferred contact language, choose whether you want to
+                receive communications in English or
+                    Japanese.
+In Acknowledgement, check the box that you agree to only send
+                email to individuals who've explicitly requested it and confirm that you have a
+                process in place for handling bounce and complaint notifications.
+Choose the Submit request button - a banner will display to
+                confirm your request was submitted and is currently under review.
+Once you submit a review of your account details, you can’t edit your details until the
+        review is complete. The AWS Support team provides an initial response to your request within
+        96 hours.
+In order to prevent our systems from being used to send unsolicited or malicious content,
+        we have to consider each request carefully. If we're able to do so, we'll grant your request
+        within this 96-hour period. However, if we need to obtain additional information from you,
+        it might take longer to resolve your request.
+Optionally, you can also submit your request for production access using the AWS CLI.
+        Submitting your request using the AWS CLI is helpful when you want to request production
+        access for a large number of identities, or when you want to automate the process of setting
+        up Amazon SES.
+To request that your account be removed from the Amazon SES sandbox using the AWS CLI
+Prerequisite: you have to install and configure the AWS CLI.
+                For more information, see the AWS Command Line Interface User Guide.
+At the command line, enter the following command:
+aws sesv2 put-account-details \
+--production-access-enabled \
+--mail-type TRANSACTIONAL \
+--website-url https://example.com \
+--additional-contact-email-addresses info@example.com \
+--contact-language EN 
+In the preceding command, do the following:
+Replace TRANSACTIONAL with the type of email
+                        that you plan to send through Amazon SES. You can specify either
+                            TRANSACTIONAL or MARKETING. If more than one
+                        value applies, specify the option that applies to the majority of the email
+                        that you plan to send.
+Replace https://example.com with the URL of
+                        your website. Providing this information helps us better understand the type
+                        of content that you plan to send.
+Replace info@example.com with the email
+                        addresses where you want to receive communications about your account. This
+                        can be a comma-separated list of up to 4 email addresses.
+Replace EN with your preferred language. You
+                        can specify EN for English or JA for
+                        Japanese.
+Once you submit a review of your account details, you can’t edit your details until the
+        review is complete. The AWS Support team provides an initial response to your request within
+        96 hours.
+In order to prevent our systems from being used to send unsolicited or malicious content,
+        we have to consider each request carefully. If we're able to do so, we'll grant your request
+        within this 96-hour period. However, if we need to obtain additional information from you,
+        it might take longer to resolve your request.
+Managing your Amazon SES sending limits
+Your Amazon SES account has a set of sending quotas that regulate the number of email messages
+        that you can send and the rate at which you can send them. Sending quotas benefit all Amazon SES
+        customers because they help to maintain the trusted relationship between Amazon SES and email
+        providers. Sending quotas help you to gradually ramp up your sending activity and decrease
+        the likelihood that email providers block your emails because of sudden, unexpected spikes
+        in your email sending volume or rate.
+The following quotas apply to sending email through Amazon SES:
+Sending
+                quota—The maximum number of emails that you can send in a
+                24-hour period. This quota is calculated on a rolling time period. Every time you
+                try to send an email, Amazon SES determines the number of emails that you sent in the
+                previous 24 hours. As long as the total number of emails that you have sent in the
+                past 24 hours is less than this daily maximum, your send request is accepted and
+                your email is sent.
+If sending a message would exceed the daily maximum for your account, your call to
+                Amazon SES is rejected.
+Sending
+                rate—The maximum number of emails that Amazon SES can accept from
+                your account each second. You can exceed this quota for short bursts, but not for
+                sustained periods of time.
+Note
+The rate at which Amazon SES accepts your messages can be less than the maximum
+                    send rate for your account.
+Maximum message size
+                    (MB)—The maximum email size that you can send. This
+                includes any images and attachments that are part of the email after MIME encoding.
+                For example, if you attach a 5MB file, the attachment size in the email after MIME
+                encoding will be ~6.85MB (about 137% of the original file size).
+Note
+We recommend you upload your attachments to cloud drives and include the URL
+                    of cloud drive attachment to reduce email size and improve deliverability.
+                    SES cannot guarantee that large emails will end up in the recipient
+                    mailbox as different mail servers will have varying size based policies.
+Your Amazon SES sending quotas are separate for each AWS Region. For information about using
+        Amazon SES in multiple AWS Regions, see Regions and Amazon SES.
+When your account is in the Amazon SES sandbox, you can only send 200 messages per 24-hour
+        period, and your maximum sending rate is one message per second. When you submit a request
+        to have your account removed from the sandbox, you can also request that your quotas are
+        increased at the same time. For more information about having your account removed from the
+        sandbox, see Request production access (Moving out of the Amazon SES sandbox).
+When your account has been removed from the sandbox, you can request additional quota
+        increases at any time by creating a new case in the AWS Support Center. For more
+        information, see Increasing your Amazon SES sending quotas.
+Note
+Sending quotas are based on recipients rather than on messages. For example, an email
+            that has 10 recipients counts as 10 against your quota. However, we don't recommend that
+            you send an email to multiple recipients in a single call to the SendEmail
+            API operation, because if the call fails, the entire email is rejected. We recommend
+            that you call SendEmail once for every recipient.
+To increase your sending quotas, see Increasing your Amazon SES sending quotas. 
+To monitor your sending quotas by using the Amazon SES console or the Amazon SES API, see
+                    Monitoring your Amazon SES sending quotas.
+For information about the errors your application receives when you reach your
+                sending quotas, see Errors related to the sending quotas for your Amazon SES account.
+ Javascript is disabled or is unavailable in your browser.
+To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.
+Document Conventions
+Sending test emails with the simulator
+Increasing your sending quotas
+Did this page help you? - Yes
+Thanks for letting us know we're doing a good job!
+If you've got a moment, please tell us what we did right so we can do more of it.
+Did this page help you? - No
+Thanks for letting us know this page needs work. We're sorry we let you down.
+If you've got a moment, please tell us how we can make the documentation better.

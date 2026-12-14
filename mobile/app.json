@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Turno",
+    "slug": "turno",
+    "scheme": "turnocitas",
+    "plugins": ["expo-notifications"],
+    "ios": { "bundleIdentifier": "cl.turno.citas" },
+    "android": { "package": "cl.turno.citas" }
+  }
+}
